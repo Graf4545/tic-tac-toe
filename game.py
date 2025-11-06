@@ -1,6 +1,22 @@
 ﻿from board import GameBoard
 from ai import AIPlayer
 
+def get_player_move(board):
+    while True:
+        try:
+            row = int(input(\"Enter row (0-2): \"))
+            col = int(input(\"Enter column (0-2): \"))
+            
+            if 0 <= row <= 2 and 0 <= col <= 2:
+                if board.board[row][col] == ' ':
+                    return row, col
+                else:
+                    print(\"Cell already occupied! Try again.\")
+            else:
+                print(\"Please enter numbers between 0 and 2!\")
+        except ValueError:
+            print(\"Please enter valid numbers!\")
+
 def main():
     board = GameBoard()
     ai = AIPlayer('O')
@@ -14,16 +30,9 @@ def main():
         
         if current_player == 'X':
             # Human player
-            try:
-                row = int(input(\"Enter row (0-2): \"))
-                col = int(input(\"Enter column (0-2): \"))
-                
-                if board.make_move(row, col, current_player):
-                    current_player = 'O'
-                else:
-                    print(\"Invalid move! Try again.\")
-            except (ValueError, IndexError):
-                print(\"Please enter valid numbers 0-2!\")
+            row, col = get_player_move(board)
+            board.make_move(row, col, current_player)
+            current_player = 'O'
         else:
             # AI player
             print(\"AI is thinking...\")
