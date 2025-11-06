@@ -31,3 +31,8 @@
             return self.board[0][2]
         
         return None
+    def is_full(self):
+        for row in self.board:
+            if ' ' in row:
+                return False
+        return True
